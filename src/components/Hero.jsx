@@ -323,7 +323,7 @@ export default function Hero() {
       {/* Camada 3: Conteúdo e Imagem da Hero */}
       <div className="hero-content">
         <div className="hero-copy">
-          <h1 className="hero-title" aria-label="Olá, Eu sou o Vinícius TESTE">
+          <h1 className="hero-title" aria-label="Olá, Eu sou o Vinícius">
             <span className="hero-greeting">
               <TypedText line={greetingLine} />
             </span>
