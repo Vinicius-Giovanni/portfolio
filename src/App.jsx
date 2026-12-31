@@ -1,5 +1,6 @@
-import NavBar from './components/NavBar'; // mantenha o nome exato do seu arquivo atual
+import NavBar from './components/NavBar';
 import Hero from './components/Hero';
+import Reviews from './components/Reviews';
 import FloatingActions from './components/FloatingActions';
 
 export default function App() {
@@ -8,6 +9,7 @@ export default function App() {
       <NavBar />
       <main>
         <Hero />
+        <Reviews />
       </main>
       <FloatingActions />
     </>

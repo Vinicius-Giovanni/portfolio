@@ -1,0 +1,396 @@
+.reviews-section {
+  position: relative;
+  width: 100%;
+  background-color: #fafafa;
+  padding: clamp(72px, calc(120 * var(--u-vw, 0.069vw)), 160px) 0
+    clamp(80px, calc(130 * var(--u-vw, 0.069vw)), 170px);
+  overflow-x: clip;
+}
+
+/* Cabeçalho Superior Centralizado (-5px: de 54 para 49) */
+.reviews-header {
+  max-width: calc(1180 * var(--u-vw, 0.069vw));
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 64px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.reviews-title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(25px, calc(49 * var(--u-vw, 0.069vw)), 58px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #000000;
+}
+
+.reviews-title-regular {
+  font-weight: 400;
+}
+
+.reviews-title-medium {
+  font-weight: 500;
+}
+
+/* Selo "100% Verificado no Linked[in]" (-5px: de 24 para 19) */
+.reviews-verified {
+  margin-top: clamp(28px, calc(48 * var(--u-vw, 0.069vw)), 62px);
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(7px, calc(9 * var(--u-vw, 0.069vw)), 11px);
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: clamp(14px, calc(19 * var(--u-vw, 0.069vw)), 22px);
+  color: #808080;
+}
+
+/* Logo vetorial Linked[in] */
+.linkedin-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.14em;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: #0a66c2;
+  user-select: none;
+}
+
+.linkedin-word-text {
+  font-size: 0.96em;
+}
+
+.linkedin-in-badge {
+  width: 0.95em;
+  height: 0.95em;
+  flex-shrink: 0;
+}
+
+/* Corpo no mesmo plano visual (#FAFAFA): sem caixa opaca sobrepondo sombras */
+.reviews-body {
+  position: relative;
+  margin-top: clamp(52px, calc(96 * var(--u-vw, 0.069vw)), 126px);
+  padding-left: clamp(24px, calc(96 * var(--u-vw, 0.069vw)), 130px);
+  display: grid;
+  grid-template-columns: minmax(250px, calc(330 * var(--u-vw, 0.069vw))) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(28px, calc(52 * var(--u-vw, 0.069vw)), 76px);
+}
+
+/* Coluna Esquerda 100% transparente no mesmo plano da seção */
+.reviews-left {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-bottom: clamp(24px, calc(42 * var(--u-vw, 0.069vw)), 54px);
+}
+
+/* Aspas 3x maiores (de ~54px para ~162px na escala 1440) */
+.reviews-quote-icon {
+  width: clamp(104px, calc(162 * var(--u-vw, 0.069vw)), 186px);
+  height: auto;
+  margin-bottom: clamp(20px, calc(28 * var(--u-vw, 0.069vw)), 36px);
+  pointer-events: none;
+}
+
+/* Texto mantido em 32px e achatado para caber exatamente em 3 linhas */
+.reviews-subtitle {
+  margin: 0;
+  max-width: 16.5ch;
+  text-wrap: balance;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: clamp(22px, calc(32 * var(--u-vw, 0.069vw)), 36px);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: #000000;
+  text-align: left;
+}
+
+/* Barra engrossada (6px) com transição fluida */
+.reviews-progress-bar {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  margin-top: clamp(28px, calc(38 * var(--u-vw, 0.069vw)), 46px);
+  background: rgba(128, 128, 128, 0.24);
+  display: flex;
+  overflow: hidden;
+}
+
+.reviews-progress-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: 999px;
+  background-color: #000000;
+  pointer-events: none;
+  will-change: transform;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reviews-progress-hit {
+  flex: 1;
+  height: 26px;
+  margin-top: -10px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/*
+ * Trilha com folga lateral de 140px + máscara suave:
+ * o drop-shadow (-10px, blur 50px) espalha sem corte seco no mesmo plano #FAFAFA
+ */
+.reviews-track {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: stretch;
+  gap: clamp(24px, calc(38 * var(--u-vw, 0.069vw)), 48px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scroll-padding-left: 140px;
+  padding: 80px clamp(32px, calc(96 * var(--u-vw, 0.069vw)), 130px) 84px 140px;
+  margin: -80px 0 -84px -140px;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0px,
+    rgba(0, 0, 0, 0.35) 36px,
+    #000000 92px,
+    #000000 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0px,
+    rgba(0, 0, 0, 0.35) 36px,
+    #000000 92px,
+    #000000 100%
+  );
+  cursor: grab;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.reviews-track::-webkit-scrollbar {
+  display: none;
+}
+
+.reviews-track:active {
+  cursor: grabbing;
+}
+
+/* Card Individual */
+.review-card {
+  flex: 0 0 clamp(300px, calc(480 * var(--u-vw, 0.069vw)), 530px);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Drop shadow fiel: x -10, y 10, blur 50, #000000 a 10% */
+.review-bubble-shadow {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  filter: drop-shadow(-10px 10px 50px rgba(0, 0, 0, 0.1));
+}
+
+.review-bubble {
+  position: relative;
+  flex: 1;
+  background-color: #ffffff;
+  border-radius: 20px 20px 20px 0;
+  padding: clamp(24px, calc(36 * var(--u-vw, 0.069vw)), 42px);
+  min-height: clamp(210px, calc(265 * var(--u-vw, 0.069vw)), 300px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(20px, calc(28 * var(--u-vw, 0.069vw)), 34px);
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.review-bubble:focus-visible {
+  outline: 2px solid rgba(0, 0, 0, 0.45);
+  outline-offset: -4px;
+}
+
+/* Micro-pílula "❚❚ Pausado" que só aparece quando travado pelo clique */
+.review-lock-badge {
+  position: absolute;
+  top: clamp(14px, calc(18 * var(--u-vw, 0.069vw)), 22px);
+  right: clamp(16px, calc(22 * var(--u-vw, 0.069vw)), 26px);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.045);
+  color: #808080;
+  font-family: 'Inter', sans-serif;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition:
+    opacity 0.22s ease,
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.review-lock-badge.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.review-lock-bars {
+  width: 7px;
+  height: 8px;
+  border-left: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  box-sizing: border-box;
+}
+
+
+/* Texto do depoimento (-5px: de 20 para 15) */
+.review-quote-text {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: clamp(13.5px, calc(15 * var(--u-vw, 0.069vw)), 17px);
+  line-height: 1.6;
+  color: #1a1a1a;
+}
+
+/* Link interno "Ver no Linked[in]" (-5px: de 17 para 12) */
+.review-linkedin-link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: clamp(11px, calc(12 * var(--u-vw, 0.069vw)), 14px);
+  color: #808080;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.review-linkedin-link:hover {
+  opacity: 0.75;
+}
+
+.review-bubble-tail {
+  width: clamp(44px, calc(58 * var(--u-vw, 0.069vw)), 64px);
+  height: auto;
+  margin-top: -1px;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+/* Autor encaixado no vão da ponta */
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, calc(15 * var(--u-vw, 0.069vw)), 18px);
+  padding-left: clamp(50px, calc(66 * var(--u-vw, 0.069vw)), 74px);
+  margin-top: clamp(-24px, calc(-28 * var(--u-vw, 0.069vw)), -20px);
+}
+
+.review-avatar {
+  width: clamp(46px, calc(58 * var(--u-vw, 0.069vw)), 64px);
+  height: clamp(46px, calc(58 * var(--u-vw, 0.069vw)), 64px);
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: #eaeaea;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.review-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.review-avatar-initials {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: clamp(14px, calc(16 * var(--u-vw, 0.069vw)), 18px);
+  color: #555555;
+}
+
+.review-author-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Nome e Cargo (-5px: de 24 para 19) */
+.review-author-name {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: clamp(15px, calc(19 * var(--u-vw, 0.069vw)), 21px);
+  line-height: 1.22;
+  color: #000000;
+}
+
+.review-author-role {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: clamp(13px, calc(19 * var(--u-vw, 0.069vw)), 21px);
+  line-height: 1.28;
+  color: #808080;
+}
+
+/* Responsividade Mobile e Tablets */
+@media (max-width: 960px) {
+  .reviews-body {
+    grid-template-columns: 1fr;
+    padding-left: 0;
+    gap: 36px;
+  }
+
+  .reviews-left {
+    padding: 0 24px;
+  }
+
+  .reviews-quote-icon {
+    width: clamp(84px, 24vw, 128px);
+  }
+
+  .reviews-track {
+    scroll-padding-left: 24px;
+    padding: 64px 24px 72px 24px;
+    margin: -64px 0 -72px 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .review-card {
+    flex: 0 0 min(85vw, 420px);
+  }
+}
