@@ -1,12 +1,15 @@
-import Navbar from './components/NavBar';
+import NavBar from './components/NavBar'; // mantenha o nome exato do seu arquivo atual
 import Hero from './components/Hero';
+import FloatingActions from './components/FloatingActions';
 
 export default function App() {
   return (
-    <main>
-      <Navbar />
-      <Hero />
-      <div style={{height: '120dvh'}} aria-hidden='true'/>
-    </main>
+    <>
+      <NavBar />
+      <main>
+        <Hero />
+      </main>
+      <FloatingActions />
+    </>
   );
 }

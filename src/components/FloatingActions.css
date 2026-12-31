@@ -1,0 +1,243 @@
+.fab-container {
+  --fab-size: clamp(48px, calc(54 * var(--u-vw, 0.069vw)), 60px);
+  --fab-item-size: clamp(42px, calc(46 * var(--u-vw, 0.069vw)), 50px);
+  --fab-gap: clamp(9px, calc(10 * var(--u-vw, 0.069vw)), 12px);
+
+  position: fixed;
+  right: clamp(20px, calc(36 * var(--u-vw, 0.069vw)), 48px);
+  bottom: calc(clamp(20px, calc(32 * var(--u-vw, 0.069vw)), 42px) + env(safe-area-inset-bottom, 0px));
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Pilha empilhada do botão principal para cima */
+.fab-stack {
+  list-style: none;
+  margin: 0 0 var(--fab-gap) 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: var(--fab-gap);
+  pointer-events: none;
+}
+
+.fab-stack.is-open {
+  pointer-events: auto;
+}
+
+/* Estado inicial silencioso: recolhido dentro do botão principal */
+.fab-item {
+  --collapse-y: calc(var(--step) * (var(--fab-item-size) + var(--fab-gap)));
+
+  opacity: 0;
+  transform: translate3d(0, var(--collapse-y), 0) scale(0.4);
+  will-change: transform, opacity;
+}
+
+/* Abertura: Cascata Elástica Sutil (Spring Stagger) no eixo vertical */
+.fab-stack.is-open .fab-item {
+  animation: fabSpringIn 0.52s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation-delay: calc(var(--index) * 45ms);
+}
+
+/* Fechamento: Recolhimento suave de cima para baixo */
+.fab-stack.is-closing .fab-item {
+  animation: fabSpringOut 0.28s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: calc(var(--rev-index) * 30ms);
+}
+
+@keyframes fabSpringIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, var(--collapse-y), 0) scale(0.4);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes fabSpringOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, var(--collapse-y), 0) scale(0.35);
+  }
+}
+
+/* Círculos individuais em vidro fosco que invertem no hover */
+.fab-bubble {
+  position: relative;
+  width: var(--fab-item-size);
+  height: var(--fab-item-size);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(250, 250, 250, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  color: #111111;
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fab-bubble:hover,
+.fab-bubble:focus-visible {
+  background: #111111;
+  color: #fafafa;
+  border-color: #111111;
+  transform: scale(1.08);
+  outline: none;
+}
+
+.fab-bubble-icon {
+  width: 44%;
+  height: 44%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fab-bubble-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Etiqueta discreta à esquerda no hover */
+.fab-tooltip {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  transform: translate(6px, -50%);
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(17, 17, 17, 0.92);
+  color: #fafafa;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fab-bubble:hover .fab-tooltip,
+.fab-bubble:focus-visible .fab-tooltip {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+/* Botão Principal (Bento 4 Pontos) */
+.fab-trigger {
+  width: var(--fab-size);
+  height: var(--fab-size);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #111111;
+  color: #fafafa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    background-color 0.25s ease;
+}
+
+.fab-trigger:hover {
+  transform: scale(1.06);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.24);
+}
+
+.fab-trigger:active {
+  transform: scale(0.95);
+}
+
+.fab-bento-svg {
+  width: 46%;
+  height: 46%;
+}
+
+.fab-bento-dots,
+.fab-bento-close {
+  transform-origin: 12px 12px;
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.24s ease;
+}
+
+.fab-bento-close {
+  opacity: 0;
+  transform: rotate(-45deg) scale(0.4);
+}
+
+.fab-trigger.is-active .fab-bento-dots {
+  opacity: 0;
+  transform: rotate(45deg) scale(0.45);
+}
+
+.fab-trigger.is-active .fab-bento-close {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+/* Quicada gravitacional aos 5 segundos */
+.fab-trigger.is-bouncing {
+  animation: fabAttentionBounce 0.95s cubic-bezier(0.28, 0.84, 0.42, 1);
+}
+
+@keyframes fabAttentionBounce {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  18% {
+    transform: translate3d(0, -13px, 0) scale(0.97, 1.04);
+  }
+  38% {
+    transform: translate3d(0, 0, 0) scale(1.05, 0.95);
+  }
+  56% {
+    transform: translate3d(0, -6px, 0) scale(0.99, 1.02);
+  }
+  74% {
+    transform: translate3d(0, 0, 0) scale(1.02, 0.98);
+  }
+}
+
+/* Acessibilidade: respeita redução de movimento do sistema */
+@media (prefers-reduced-motion: reduce) {
+  .fab-stack.is-open .fab-item,
+  .fab-stack.is-closing .fab-item,
+  .fab-trigger.is-bouncing {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+  }
+}
+
+/* Mobile: oculta apenas a etiqueta de hover em telas de toque */
+@media (hover: none) {
+  .fab-tooltip {
+    display: none;
+  }
+}
