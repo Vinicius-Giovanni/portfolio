@@ -1,0 +1,216 @@
+.timeline-section {
+  width: 100%;
+  background-color: #fafafa;
+  /* Respiro amplo no topo e abaixo do fim das linhas pontilhadas */
+  padding: clamp(64px, calc(100 * var(--u-vw, 0.069vw)), 140px) 0
+    clamp(80px, calc(120 * var(--u-vw, 0.069vw)), 160px);
+}
+
+.timeline-container {
+  padding: 0 clamp(24px, calc(96 * var(--u-vw, 0.069vw)), 130px);
+}
+
+/* Cabeçalho "Timeline" (Inter Regular 40px) + linha contínua #808080 */
+.timeline-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.timeline-title {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: clamp(28px, calc(40 * var(--u-vw, 0.069vw)), 46px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #000000;
+}
+
+.timeline-top-rule {
+  width: 100%;
+  height: 1px;
+  margin-top: clamp(16px, calc(22 * var(--u-vw, 0.069vw)), 28px);
+  background-color: #808080;
+}
+
+/* Respiro entre a linha horizontal superior e o início das linhas pontilhadas */
+.timeline-scroll-wrapper {
+  margin-top: clamp(28px, calc(40 * var(--u-vw, 0.069vw)), 52px);
+  width: 100%;
+}
+
+.timeline-board {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Camadas de linhas pontilhadas verticais na cor #808080 */
+.timeline-major-guides,
+.timeline-minor-guides {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.timeline-guide {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #808080 0px,
+    #808080 10px,
+    transparent 10px,
+    transparent 20px
+  );
+  transform: translateX(-0.5px);
+}
+
+.timeline-guide--minor {
+  opacity: 0.85;
+}
+
+/*
+ * Zona Superior (~60% da altura da timeline):
+ * Alívio inicial no topo + 4 barras de 55px em cascata + datas na base da linha menor
+ */
+.timeline-upper {
+  position: relative;
+  padding-top: clamp(16px, calc(22 * var(--u-vw, 0.069vw)), 28px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(24px, calc(32 * var(--u-vw, 0.069vw)), 40px);
+}
+
+/* Grade de 8 partes para posicionar as 4 barras em cascata */
+.timeline-bars-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  row-gap: clamp(14px, calc(18 * var(--u-vw, 0.069vw)), 22px);
+}
+
+/* Retângulos #212121 com altura 55px e cantos arredondados em 20px */
+.timeline-bar {
+  height: clamp(48px, calc(55 * var(--u-vw, 0.069vw)), 60px);
+  border-radius: 20px;
+  background-color: #212121;
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(18px, calc(26 * var(--u-vw, 0.069vw)), 32px);
+  box-sizing: border-box;
+  opacity: 0;
+  transform: translate3d(-14px, 0, 0);
+  transition:
+    opacity 0.55s ease,
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--bar-index) * 110ms);
+}
+
+.timeline-section.is-visible .timeline-bar {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Texto interno: Branco, Inter Regular, tamanho 24, alinhado à esquerda */
+.timeline-bar-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: clamp(18px, calc(24 * var(--u-vw, 0.069vw)), 27px);
+  line-height: 1;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* Datas centralizadas nos 8 sub-espaços alinhadas ao final da linha menor */
+.timeline-dates-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  align-items: center;
+  padding-bottom: 4px;
+}
+
+.timeline-date {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: clamp(12px, calc(14 * var(--u-vw, 0.069vw)), 15.5px);
+  line-height: 1.2;
+  color: #808080;
+  text-align: center;
+}
+
+/*
+ * Zona Inferior (~40% da altura da timeline):
+ * As linhas menores já terminaram acima; seguem apenas as 5 linhas maiores nas laterais
+ */
+.timeline-lower {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding-top: clamp(22px, calc(30 * var(--u-vw, 0.069vw)), 38px);
+  padding-bottom: clamp(12px, calc(18 * var(--u-vw, 0.069vw)), 24px);
+}
+
+.timeline-details-col {
+  padding: 0 clamp(14px, calc(22 * var(--u-vw, 0.069vw)), 28px);
+  box-sizing: border-box;
+}
+
+/* Listas pontilhadas: Preto, Inter Medium, tamanho 14 */
+.timeline-list {
+  margin: 0;
+  padding-left: 1.15em;
+  list-style-type: disc;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, calc(10 * var(--u-vw, 0.069vw)), 12px);
+}
+
+.timeline-list-item {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: clamp(12.5px, calc(14 * var(--u-vw, 0.069vw)), 15.5px);
+  line-height: 1.45;
+  color: #000000;
+}
+
+.timeline-list-item::marker {
+  color: #000000;
+}
+
+/* Acessibilidade: respeita preferência por movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  .timeline-bar {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Mobile e Tablets: scroll horizontal fluido preservando a cascata intacta */
+@media (max-width: 980px) {
+  .timeline-container {
+    padding: 0 24px;
+  }
+
+  .timeline-scroll-wrapper {
+    overflow-x: auto;
+    padding-bottom: 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .timeline-board {
+    min-width: 900px;
+  }
+}
